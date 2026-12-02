@@ -15,7 +15,7 @@ class LineaMetro:
         if not self.cabeza:
             self.cabeza = nueva
             self.actual = nueva
-            print(f"🚇 Tren iniciado en la terminal: {self.actual.nombre}")
+            print(f"🚂 Tren iniciado en la terminal: {self.actual.nombre}")
             return
 
         # Recorrer hasta la última estación
@@ -26,7 +26,7 @@ class LineaMetro:
         # Conexión en ambas direcciones
         temp.sig = nueva
         nueva.ant = temp
-        print(f"📍 Estación agregada: {nombre}")
+        print(f"🚉 Estación agregada: {nombre}")
 
     def avanzar(self):
         if self.actual and self.actual.sig:
