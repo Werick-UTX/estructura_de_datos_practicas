@@ -1,1 +1,44 @@
-Y2xhc3MgTm9kb1NpbXBsZToKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBkYXRvKToKICAgICAgICBzZWxmLmRhdG8gPSBkYXRvCiAgICAgICAgc2VsZi5zaWd1aWVudGUgPSBOb25lCgoKY2xhc3MgTGlzdGFDaXJjdWxhclNpbXBsZToKICAgIGRlZiBfX2luaXRfXyhzZWxmKToKICAgICAgICBzZWxmLmNhYmV6YSA9IE5vbmUKCiAgICBkZWYgaW5zZXJ0YXJfZmluYWwoc2VsZiwgZGF0byk6CiAgICAgICAgbnVldm8gPSBOb2RvU2ltcGxlKGRhdG8pCiAgICAgICAgaWYgbm90IHNlbGYuY2FiZXphOgogICAgICAgICAgICBzZWxmLmNhYmV6YSA9IG51ZXZvCiAgICAgICAgICAgIG51ZXZvLnNpZ3VpZW50ZSA9IHNlbGYuY2FiZXphICAjIEFwdW50YSBhIHPDrSBtaXNtbwogICAgICAgICAgICByZXR1cm4KCiAgICAgICAgYWN0dWFsID0gc2VsZi5jYWJlemEKICAgICAgICB3aGlsZSBhY3R1YWwuc2lndWllbnRlICE9IHNlbGYuY2FiZXphOgogICAgICAgICAgICBhY3R1YWwgPSBhY3R1YWwuc2lndWllbnRlCgogICAgICAgIGFjdHVhbC5zaWd1aWVudGUgPSBudWV2bwogICAgICAgIG51ZXZvLnNpZ3VpZW50ZSA9IHNlbGYuY2FiZXphICAjIENpZXJyYSBlbCBjaWNsbwoKICAgIGRlZiBtb3N0cmFyKHNlbGYpOgogICAgICAgIGlmIG5vdCBzZWxmLmNhYmV6YToKICAgICAgICAgICAgcHJpbnQoIkxpc3RhIHZhY8OtYSIpCiAgICAgICAgICAgIHJldHVybgoKICAgICAgICBlbGVtZW50b3MgPSBbXQogICAgICAgIGFjdHVhbCA9IHNlbGYuY2FiZXphCiAgICAgICAgd2hpbGUgVHJ1ZToKICAgICAgICAgICAgZWxlbWVudG9zLmFwcGVuZChzdHIoYWN0dWFsLmRhdG8pKQogICAgICAgICAgICBhY3R1YWwgPSBhY3R1YWwuc2lndWllbnRlCiAgICAgICAgICAgIGlmIGFjdHVhbCA9PSBzZWxmLmNhYmV6YToKICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgcHJpbnQoIiAtPiAiLmpvaW4oZWxlbWVudG9zKSArICIgLT4gKHZ1ZWx2ZSBhICIgKyBzdHIoc2VsZi5jYWJlemEuZGF0bykgKyAiKSIpCgoKIyBQcnVlYmEgZGUgbGEgbGlzdGEgY2lyY3VsYXIKbGNzID0gTGlzdGFDaXJjdWxhclNpbXBsZSgpCmZvciB2YWxvciBpbiBbMTAsIDIwLCAzMF06CiAgICBsY3MuaW5zZXJ0YXJfZmluYWwodmFsb3IpCmxjcy5tb3N0cmFyKCkK
+class NodoSimple:
+    def __init__(self, dato):
+        self.dato = dato
+        self.siguiente = None
+
+
+class ListaCircularSimple:
+    def __init__(self):
+        self.cabeza = None
+
+    def insertar_final(self, dato):
+        nuevo = NodoSimple(dato)
+        if not self.cabeza:
+            self.cabeza = nuevo
+            nuevo.siguiente = self.cabeza  # Apunta a sí mismo
+            return
+
+        actual = self.cabeza
+        while actual.siguiente != self.cabeza:
+            actual = actual.siguiente
+
+        actual.siguiente = nuevo
+        nuevo.siguiente = self.cabeza  # Cierra el ciclo
+
+    def mostrar(self):
+        if not self.cabeza:
+            print("Lista vacía")
+            return
+
+        elementos = []
+        actual = self.cabeza
+        while True:
+            elementos.append(str(actual.dato))
+            actual = actual.siguiente
+            if actual == self.cabeza:
+                break
+        print(" -> ".join(elementos) + " -> (vuelve a " + str(self.cabeza.dato) + ")")
+
+
+# Prueba de la lista circular
+lcs = ListaCircularSimple()
+for valor in [10, 20, 30]:
+    lcs.insertar_final(valor)
+lcs.mostrar()
