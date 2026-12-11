@@ -1,7 +1,7 @@
 # Biblioteca Universitaria — Documento del proyecto
 
 **Asignatura:** Estructura de Datos — Evaluación Final 3
-**Equipo (bina):** Erick Cruz González y ______________________
+**Equipo (bina):** Erick Cruz González y Rubén Morales Reyes
 **Grupo:** 4-C
 **Repositorio:** `Werick-UTX/estructura_de_datos_practicas` — carpeta `Biblioteca`
 **Fecha:** diciembre de 2026
